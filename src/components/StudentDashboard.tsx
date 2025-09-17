@@ -17,7 +17,7 @@ import {
   type StudentDashboardData,
   type Registration,
 } from "../services/registrationService"
-import { getPaymentDashboard, type PaymentDashboardData, type Payment } from "../services/paymentService"
+import { getPaymentDashboard, type PaymentDashboardData,  } from "../services/paymentService"
 import { logout } from "../services/authService"
 
 // Zod schema for course drop confirmation

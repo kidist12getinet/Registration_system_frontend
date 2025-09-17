@@ -194,36 +194,36 @@ const CourseRegistrationForm: React.FC = () => {
   }
 
   // Payment submission handler
-  const onSubmitPayment = async (paymentMethod: PaymentMethod) => {
-    if (!registrationId || !course) {
-      setError("Missing registration or course information")
-      return
-    }
+  // const onSubmitPayment = async (paymentMethod: PaymentMethod) => {
+  //   if (!registrationId || !course) {
+  //     setError("Missing registration or course information")
+  //     return
+  //   }
 
-    try {
-      // Extract numeric value from price string (assuming format like "ETB 5,000")
-      const priceMatch = course.price.match(/[\d,]+/)
-      const amount = priceMatch ? parseFloat(priceMatch[0].replace(/,/g, '')) : 0
+  //   try {
+  //     // Extract numeric value from price string (assuming format like "ETB 5,000")
+  //     const priceMatch = course.price.match(/[\d,]+/)
+  //     const amount = priceMatch ? parseFloat(priceMatch[0].replace(/,/g, '')) : 0
 
-      const paymentData = {
-        registrationId,
-        paymentMethod,
-        amount,
-        currency: "ETB",
-      }
+  //     const paymentData = {
+  //       registrationId,
+  //       paymentMethod,
+  //       amount,
+  //       currency: "ETB",
+  //     }
 
-      await createPayment(paymentData)
+  //     await createPayment(paymentData)
 
-      setSuccessMessage("Registration and payment submitted successfully! Your registration is pending admin approval.")
+  //     setSuccessMessage("Registration and payment submitted successfully! Your registration is pending admin approval.")
 
-      // Navigate to dashboard after a delay
-      setTimeout(() => {
-        navigate("/student-dashboard")
-      }, 2000)
-    } catch (error) {
-      setError(error instanceof Error ? error.message : "Payment failed. Please try again.")
-    }
-  }
+  //     // Navigate to dashboard after a delay
+  //     setTimeout(() => {
+  //       navigate("/student-dashboard")
+  //     }, 2000)
+  //   } catch (error) {
+  //     setError(error instanceof Error ? error.message : "Payment failed. Please try again.")
+  //   }
+  // }
 
   // Payment submission handler
   const onSubmitPayment = async (paymentMethod: PaymentMethod) => {

@@ -2,7 +2,7 @@
 
 import type React from "react"
 import { useState, useEffect } from "react"
-import { FaCreditCard, FaCheckCircle, FaClock, FaTimes, FaUndo, FaEye, FaFilter, FaEdit } from "react-icons/fa"
+import { FaCreditCard, FaCheckCircle, FaClock, FaUndo, FaFilter, FaEdit } from "react-icons/fa"
 import { getAllPayments, updatePaymentStatus, processPayment, refundPayment, type Payment } from "../../services/paymentService"
 
 const PaymentManagementTab: React.FC = () => {
@@ -347,7 +347,7 @@ const StatusUpdateModal: React.FC<{
     onClose: () => void
     onUpdate: (paymentId: string, status: string, transactionId?: string, notes?: string) => void
 }> = ({ payment, onClose, onUpdate }) => {
-    const [status, setStatus] = useState(payment.status)
+    const [status] = useState(payment.status)
     const [transactionId, setTransactionId] = useState(payment.transactionId || "")
     const [notes, setNotes] = useState(payment.notes || "")
 
@@ -366,7 +366,7 @@ const StatusUpdateModal: React.FC<{
                         <label className="block text-sm font-medium text-gray-700 mb-1">Status</label>
                         <select
                             value={status}
-                            onChange={(e) => setStatus(e.target.value)}
+                            // onChange={(e) => setStatus(e.target.value)}
                             className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-[#424747] focus:border-[#424747]"
                         >
                             <option value="Pending">Pending</option>
